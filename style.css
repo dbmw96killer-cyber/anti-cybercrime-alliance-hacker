@@ -1,0 +1,88 @@
+:root{
+  --bg:#070b0f; --bg2:#0d141b; --card:#111b24; --line:#1e2d3a;
+  --text:#e6eef5; --muted:#8fa3b3; --accent:#22e58b; --accent2:#19b6ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+section{padding:64px 0}
+h1,h2,h3{line-height:1.2}
+h2{font-size:1.7rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:620px}
+.tag{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--accent);border:1px solid var(--line);padding:4px 10px;border-radius:99px;background:var(--bg2);margin-bottom:14px}
+
+/* Navigasi */
+header{position:sticky;top:0;z-index:20;background:rgba(7,11,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem}
+.logo svg{width:26px;height:26px}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.92rem;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:1.1rem}
+@media(max-width:760px){
+  .burger{display:block}
+  nav ul{display:none;position:absolute;top:60px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:16px;gap:14px;border-bottom:1px solid var(--line)}
+  nav ul.open{display:flex}
+}
+
+/* Hero */
+.hero{padding:80px 0 56px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(34,229,139,.13),transparent 60%)}
+.hero h1{font-size:clamp(2rem,7vw,3.6rem);margin-bottom:14px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto 26px}
+.term{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);min-height:1.6em;margin-bottom:20px;font-size:.95rem}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:10px;font-weight:600;border:1px solid var(--line);transition:.2s;cursor:pointer;font-size:.95rem}
+.btn.primary{background:var(--accent);color:#04120b;border-color:var(--accent)}
+.btn.primary:hover{box-shadow:0 0 22px rgba(34,229,139,.45)}
+.btn.ghost{background:transparent;color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Statistik */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:1.7rem;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.85rem}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* Kartu */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.25s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card .ic{font-size:1.6rem;margin-bottom:10px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.92rem}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Tips */
+.tips{display:grid;gap:12px}
+.tip{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tip i{font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);font-weight:700}
+.tip p{color:var(--muted);font-size:.92rem}
+
+/* Kode etik */
+.ethics{list-style:none;display:grid;gap:10px}
+.ethics li{padding:14px 16px 14px 44px;background:var(--card);border:1px solid var(--line);border-radius:12px;position:relative}
+.ethics li::before{content:"✓";position:absolute;left:16px;color:var(--accent);font-weight:700}
+
+/* Formulir */
+form{display:grid;gap:12px;max-width:560px}
+label{font-size:.88rem;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;margin-top:4px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:120px;resize:vertical}
+.note{font-size:.8rem;color:var(--muted)}
+.urgent{margin-top:22px;padding:16px;border:1px dashed var(--accent2);border-radius:12px;color:var(--muted);font-size:.92rem;max-width:560px}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:10px;font-size:.93rem}
+
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+
+/* Animasi muncul */
+.reveal{opacity:0;transform:translateY(18px);transition:.6s}
+.reveal.show{opacity:1;transform:none}
